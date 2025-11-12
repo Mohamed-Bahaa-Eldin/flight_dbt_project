@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fact_flights
+    description: "Main flight fact table containing core flight data and foreign keys to dimension tables."
+    columns:
+      - name: flight_sk
+        description: "Surrogate key uniquely identifying each flight record."
+        tests:
+          - not_null
+          - unique
+
+      - name: airline_fk
+        description: "Foreign key referencing the airline dimension."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_airline')
+              field: airline_sk
+
+      - name: origin_fk
+        description: "Foreign key referencing the origin airport dimension."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_airport')
+              field: airport_sk
+
+      - name: dest_fk
+        description: "Foreign key referencing the destination airport dimension."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_airport')
+              field: airport_sk
+
+      - name: cancellation_fk
+        description: "Foreign key referencing the cancellation reason dimension."
+        tests:
+          - relationships:
+              to: ref('dim_cancellation')
+              field: cancellation_sk
+
+      - name: datekey_fk
+        description: "Foreign key referencing the date dimension."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: datekey_sk
+
+      - name: flight_number
+        description: "Operational flight number assigned by the carrier."
+        tests:
+          - not_null
+
+ 
+      - name: distance
+        description: "Distance of the flight in miles."
+        tests:
+          - positive_values

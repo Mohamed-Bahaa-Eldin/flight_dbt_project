@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_cleaned
+    description: "Cleaned staging model for flight data"
+
+    columns:
+      - name: fl_date
+        tests:
+          - not_null
+
+      - name: op_unique_carrier
+        tests:
+          - not_null
+
+      - name: op_carrier_fl_num
+        tests:
+          - not_null
+
+      - name: origin
+        tests:
+          - not_null
+
+      - name: origin_city_name
+        tests:
+          - not_null
+
+      - name: origin_state_nm
+        tests:
+          - not_null
+
+      - name: dest_city_name
+        tests:
+          - not_null
+
+      - name: dest
+        tests:
+          - not_null
+
+      - name: dest_state_nm
+        tests:
+          - not_null
+
+      - name: crs_dep_time
+        tests:
+          - not_null
+
+      - name: dep_time
+        tests:
+          - not_null
+
+      - name: crs_arr_time
+        tests:
+          - not_null
+
+      - name: arr_time
+        tests:
+          - not_null
+
+      - name: cancelled
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+      - name: diverted
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+      - name: distance
+        tests:
+          - not_null
+          - positive_values
+
+
+      - name: carrier_delay
+        tests:
+          - not_null
+
+      - name: weather_delay
+        tests:
+          - not_null
+
+      - name: nas_delay
+        tests:
+          - not_null
+
+      - name: security_delay
+        tests:
+          - not_null
+
+      - name: late_aircraft_delay
+        tests:
+          - not_null

@@ -1,0 +1,28 @@
+SELECT  
+    fl_date, 
+    op_unique_carrier, 
+    op_carrier_fl_num, 
+    origin, 
+    origin_city_name,
+    origin_state_nm, 
+    dest, 
+    dest_city_name, 
+    dest_state_nm, 
+    crs_dep_time, 
+    coalesce(dep_time , -1) as dep_time, 
+    dep_delay, 
+    crs_arr_time, 
+    coalesce(arr_time, -1) as arr_time ,
+    arr_delay, 
+    cancelled, 
+    coalesce(cancellation_code,'Non') as cancellation_code, 
+    diverted, 
+    actual_elapsed_time - crs_elapsed_time as elapsed_delay, 
+    distance, 
+    carrier_delay, 
+    weather_delay, 
+    nas_delay, 
+    security_delay, 
+    late_aircraft_delay
+
+from {{ ref("raw_data") }}

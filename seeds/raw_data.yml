@@ -1,0 +1,76 @@
+version: 2
+
+seeds:
+  - name: raw_data
+    description: "Sample flight data 2024"
+    columns:
+      - name: year
+        data_type: integer
+      - name: month
+        data_type: integer
+      - name: day_of_month
+        data_type: integer
+      - name: day_of_week
+        data_type: integer
+      - name: fl_date
+        data_type: date
+      - name: op_unique_carrier
+        data_type: varchar
+      - name: op_carrier_fl_num
+        data_type: integer
+      - name: origin
+        data_type: varchar
+      - name: origin_city_name
+        data_type: varchar
+      - name: origin_state_nm
+        data_type: varchar
+      - name: dest
+        data_type: varchar
+      - name: dest_city_name
+        data_type: varchar
+      - name: dest_state_nm
+        data_type: varchar
+      - name: crs_dep_time
+        data_type: integer
+      - name: dep_time
+        data_type: integer
+      - name: dep_delay
+        data_type: integer
+      - name: taxi_out
+        data_type: integer
+      - name: wheels_off
+        data_type: integer
+      - name: wheels_on
+        data_type: integer
+      - name: taxi_in
+        data_type: integer
+      - name: crs_arr_time
+        data_type: integer
+      - name: arr_time
+        data_type: integer
+      - name: arr_delay
+        data_type: integer
+      - name: cancelled
+        data_type: boolean
+      - name: cancellation_code
+        data_type: varchar
+      - name: diverted
+        data_type: boolean
+      - name: crs_elapsed_time
+        data_type: integer
+      - name: actual_elapsed_time
+        data_type: integer
+      - name: air_time
+        data_type: integer
+      - name: distance
+        data_type: integer
+      - name: carrier_delay
+        data_type: integer
+      - name: weather_delay
+        data_type: integer
+      - name: nas_delay
+        data_type: integer
+      - name: security_delay
+        data_type: integer
+      - name: late_aircraft_delay
+        data_type: integer

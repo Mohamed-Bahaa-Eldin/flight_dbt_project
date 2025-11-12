@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fact_delays
+    description: "Fact table showing the delay duration per reason for each flight"
+    columns:
+      - name: flight_sk
+        description: "Surrogate key linking this record to the flight in fact_flights."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fact_flights')
+              field: flight_sk
+
+      - name: reason_delay_sk
+        description: "Foreign key referencing the reason for the delay in dim_delay_reasons."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6]
+          - relationships:
+              to: ref('dim_delay_reasons')
+              field: reason_delay_sk
+
+      - name: delay
+        description: "Delay duration in minutes for the corresponding reason and flight."
+        tests:
+          - not_null
+          - positive_values
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: 
+            - flight_sk
+            - reason_delay_sk
